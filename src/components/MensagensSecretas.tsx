@@ -199,7 +199,7 @@ export default function MensagensSecretas({ onBack, defaultSenderName = '' }: Pr
               <button
                 type="button"
                 onClick={() => void carregarLogadas()}
-                className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer py-1.5 px-2.5 rounded-lg hover:bg-zinc-800/60"
                 title="Atualizar lista de apontadoras online"
               >
                 <RefreshCw size={12} />

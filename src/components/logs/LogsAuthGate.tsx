@@ -32,7 +32,7 @@ export function LogsAuthGate({
 }: LogsAuthGateProps) {
   return (
     <div className="min-h-screen w-full bg-[#050505] text-zinc-100 flex items-center justify-center p-4 font-mono select-none relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-950/20 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(500px,100vw)] h-[min(500px,100vw)] bg-emerald-950/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-7 shadow-2xl space-y-6 relative z-10">
         <div className="flex flex-col items-center text-center space-y-3">
