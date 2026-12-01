@@ -86,14 +86,14 @@ const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined
 const ShiftClockContext = createContext<ShiftClockContextType | undefined>(undefined);
 
 const SEED_MACHINES: Maquina[] = [
-  { id: 'mq-01', numero: 'MQ-01', operadora: 'RICARDO NOGUEIRA', processo: 'USINAGEM CNC', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 96.2, pecas_produzidas: 0 },
-  { id: 'mq-02', numero: 'MQ-02', operadora: 'PATRÍCIA VIANA', processo: 'PRENSAGEM', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 92.4, pecas_produzidas: 0 },
-  { id: 'mq-03', numero: 'MQ-03', operadora: 'EDUARDO TAVARES', processo: 'METROLOGIA', status: 'pausada', ultima_atualizacao: new Date().toISOString(), eficiencia: 88.1, pecas_produzidas: 0 },
-  { id: 'mq-04', numero: 'MQ-04', operadora: 'VANESSA LEMOS', processo: 'SOLDA LASER', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 95.0, pecas_produzidas: 0 },
-  { id: 'mq-05', numero: 'MQ-05', operadora: 'FÁBIO MONTEIRO', processo: 'TESTE HIDRÁULICO', status: 'manutencao', ultima_atualizacao: new Date().toISOString(), eficiencia: 65.2, pecas_produzidas: 0 },
+  { id: 'mq-01', numero: 'MQ-01', operadora: 'RICARDO NOGUEIRA', processo: 'CNC', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 96.2, pecas_produzidas: 0 },
+  { id: 'mq-02', numero: 'MQ-02', operadora: 'PATRÍCIA VIANA', processo: 'Prensa', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 92.4, pecas_produzidas: 0 },
+  { id: 'mq-03', numero: 'MQ-03', operadora: 'EDUARDO TAVARES', processo: 'Torquímetro', status: 'pausada', ultima_atualizacao: new Date().toISOString(), eficiencia: 88.1, pecas_produzidas: 0 },
+  { id: 'mq-04', numero: 'MQ-04', operadora: 'VANESSA LEMOS', processo: 'Solda', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 95.0, pecas_produzidas: 0 },
+  { id: 'mq-05', numero: 'MQ-05', operadora: 'FÁBIO MONTEIRO', processo: 'Teste', status: 'manutencao', ultima_atualizacao: new Date().toISOString(), eficiencia: 65.2, pecas_produzidas: 0 },
   { id: 'mq-06', numero: 'MQ-06', operadora: 'SIMONE BARRETO', processo: 'DIVERSOS', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 91.8, pecas_produzidas: 0 },
-  { id: 'mq-07', numero: 'MQ-07', operadora: 'DIEGO VASQUES', processo: 'METROLOGIA', status: 'offline', ultima_atualizacao: new Date().toISOString(), eficiencia: 0.0, pecas_produzidas: 0 },
-  { id: 'mq-08', numero: 'MQ-08', operadora: 'TATIANE MOURA', processo: 'USINAGEM CNC', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 98.1, pecas_produzidas: 0 },
+  { id: 'mq-07', numero: 'MQ-07', operadora: 'DIEGO VASQUES', processo: 'Teste', status: 'offline', ultima_atualizacao: new Date().toISOString(), eficiencia: 0.0, pecas_produzidas: 0 },
+  { id: 'mq-08', numero: 'MQ-08', operadora: 'TATIANE MOURA', processo: 'CNC', status: 'produzindo', ultima_atualizacao: new Date().toISOString(), eficiencia: 98.1, pecas_produzidas: 0 },
 ];
 
 const SHIFT_MAX_SECONDS = Math.round(8.27 * 3600);

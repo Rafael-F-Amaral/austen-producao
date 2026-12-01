@@ -7,13 +7,11 @@ export function classifyDiversosSubcategory(opNome: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
-  if (norm.includes('conjunto servo') || norm.includes('kronos')) return 'CONJUNTOS SERVO';
-  if (norm.includes('manifold') || norm.includes('bloco')) return 'MANIFOLDS VORTEX-M4';
-  if (norm.includes('sensor') || norm.includes('solaris')) return 'SENSORES SOLARIS-H8';
-  if (norm.includes('chicote') || norm.includes('cabo')) return 'CHICOTES APEX-S2';
-  if (norm.includes('subconjunto') || norm.includes('nimbus') || norm.includes('terminal')) {
-    return 'SUBCONJUNTOS NIMBUS-P6';
-  }
+  if (norm.includes('motor') || norm.includes('servo')) return 'Motores';
+  if (norm.includes('bloco') || norm.includes('corpo')) return 'Blocos';
+  if (norm.includes('sensor')) return 'Sensores';
+  if (norm.includes('cabo') || norm.includes('chicote')) return 'Cabos';
+  if (norm.includes('terminal') || norm.includes('subconjunto')) return 'Terminais';
 
   if (
     norm.includes('painel') ||
@@ -21,7 +19,7 @@ export function classifyDiversosSubcategory(opNome: string): string {
     norm.includes('conector') ||
     norm.includes('clp')
   ) {
-    return 'PAINÉIS DE CONTROLE';
+    return 'Painéis';
   }
 
   if (
@@ -31,46 +29,46 @@ export function classifyDiversosSubcategory(opNome: string): string {
     norm.includes('estanqueidade') ||
     norm.includes('calibracao')
   ) {
-    return 'VÁLVULAS PROPORCIONAIS';
+    return 'Válvulas';
   }
 
-  return 'OUTROS DIVERSOS';
+  return 'Outros';
 }
 
 function resolveDiversosSubfolderName(op: OperacaoItem): string {
   const rawCat = (op.categoria_nome || 'DIVERSOS').trim();
   const normCat = rawCat.toUpperCase();
-  let sub = normCat;
+  let sub = rawCat;
 
-  if (normCat.includes('SUBCONJUNTO')) {
-    sub = 'SUBCONJUNTOS NIMBUS-P6';
+  if (normCat.includes('TERMINA') || normCat.includes('SUBCONJUNTO')) {
+    sub = 'Terminais';
   } else if (normCat.includes('SENSOR')) {
-    sub = 'SENSORES SOLARIS-H8';
-  } else if (normCat.includes('CHICOTE')) {
-    sub = 'CHICOTES APEX-S2';
-  } else if (normCat.includes('CONJUNTO SERVO')) {
-    sub = 'CONJUNTOS SERVO';
-  } else if (normCat.includes('MANIFOLD')) {
-    sub = 'MANIFOLDS VORTEX-M4';
+    sub = 'Sensores';
+  } else if (normCat.includes('CABO') || normCat.includes('CHICOTE')) {
+    sub = 'Cabos';
+  } else if (normCat.includes('MOTOR') || normCat.includes('SERVO')) {
+    sub = 'Motores';
+  } else if (normCat.includes('BLOCO') || normCat.includes('MANIFOLD')) {
+    sub = 'Blocos';
   } else if (normCat.includes('PAINEL') || normCat.includes('PAINÉIS')) {
-    sub = 'PAINÉIS DE CONTROLE';
+    sub = 'Painéis';
   } else if (normCat.includes('VALVULA') || normCat.includes('VÁLVULA')) {
-    sub = 'VÁLVULAS PROPORCIONAIS';
+    sub = 'Válvulas';
   } else if (normCat === 'DIVERSOS' || normCat === 'GERAL') {
     sub = classifyDiversosSubcategory(op.operacao_nome);
   }
 
-  return sub.replace('VALVULAS', 'VÁLVULAS').replace('PAINEIS', 'PAINÉIS');
+  return sub;
 }
 
 export function getOpFolderPath(op: OperacaoItem): string {
   const normCat = (op.categoria_nome || 'DIVERSOS').trim().toUpperCase();
 
-  if (normCat === 'MÓDULOS HIDRÁULICOS' || normCat === 'MODULOS HIDRAULICOS') {
-    return 'MÓDULOS HIDRÁULICOS';
+  if (normCat === 'HIDRÁULICA' || normCat === 'HIDRAULICA') {
+    return 'Hidráulica';
   }
-  if (normCat === 'ATUADORES LINEARES') {
-    return 'ATUADORES LINEARES';
+  if (normCat === 'ATUADORES') {
+    return 'Atuadores';
   }
 
   const sub = resolveDiversosSubfolderName(op);
@@ -81,18 +79,18 @@ export function buildOperacoesFolderTree(
   operations: ReadonlyArray<OperacaoItem>
 ): OperacoesFolderTree {
   const tree: OperacoesFolderTree = {
-    'MÓDULOS HIDRÁULICOS': { isFolderGroup: false, operations: [] },
-    'ATUADORES LINEARES': { isFolderGroup: false, operations: [] },
+    Hidráulica: { isFolderGroup: false, operations: [] },
+    Atuadores: { isFolderGroup: false, operations: [] },
     DIVERSOS: { isFolderGroup: true, subfolders: {} },
   };
 
   operations.forEach((op) => {
     const normCat = (op.categoria_nome || 'DIVERSOS').trim().toUpperCase();
 
-    if (normCat === 'MÓDULOS HIDRÁULICOS' || normCat === 'MODULOS HIDRAULICOS') {
-      tree['MÓDULOS HIDRÁULICOS'].operations!.push(op);
-    } else if (normCat === 'ATUADORES LINEARES') {
-      tree['ATUADORES LINEARES'].operations!.push(op);
+    if (normCat === 'HIDRÁULICA' || normCat === 'HIDRAULICA') {
+      tree['Hidráulica'].operations!.push(op);
+    } else if (normCat === 'ATUADORES') {
+      tree['Atuadores'].operations!.push(op);
     } else {
       const sub = resolveDiversosSubfolderName(op);
       if (!tree.DIVERSOS.subfolders![sub]) {
@@ -106,7 +104,7 @@ export function buildOperacoesFolderTree(
 }
 
 export function getRootCategories(folderTree: OperacoesFolderTree): string[] {
-  return ['MÓDULOS HIDRÁULICOS', 'ATUADORES LINEARES', 'DIVERSOS'].filter((cat) => {
+  return ['Hidráulica', 'Atuadores', 'DIVERSOS'].filter((cat) => {
     if (cat === 'DIVERSOS') {
       const subMap = folderTree.DIVERSOS?.subfolders || {};
       return Object.values(subMap).some((arr) => arr.length > 0);
@@ -119,14 +117,14 @@ export function getDiversosSubfolders(folderTree: OperacoesFolderTree): string[]
   const subMap = folderTree.DIVERSOS?.subfolders || {};
   const list = Object.keys(subMap).filter((k) => subMap[k].length > 0);
   const getWeight = (c: string): number => {
-    if (c === 'VÁLVULAS PROPORCIONAIS') return 1;
-    if (c === 'PAINÉIS DE CONTROLE') return 2;
-    if (c === 'CONJUNTOS SERVO') return 3;
-    if (c === 'MANIFOLDS VORTEX-M4') return 4;
-    if (c === 'SENSORES SOLARIS-H8') return 5;
-    if (c === 'CHICOTES APEX-S2') return 6;
-    if (c === 'SUBCONJUNTOS NIMBUS-P6') return 7;
-    if (c === 'OUTROS DIVERSOS') return 99;
+    if (c === 'Válvulas') return 1;
+    if (c === 'Painéis') return 2;
+    if (c === 'Motores') return 3;
+    if (c === 'Blocos') return 4;
+    if (c === 'Sensores') return 5;
+    if (c === 'Cabos') return 6;
+    if (c === 'Terminais') return 7;
+    if (c === 'Outros') return 99;
     return 10;
   };
   return list.sort((a, b) => getWeight(a) - getWeight(b) || a.localeCompare(b));

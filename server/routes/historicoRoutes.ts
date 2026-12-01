@@ -126,7 +126,7 @@ export function createHistoricoRouter(): Router {
       lote,
       codigo_scaneado,
       data_registro: new Date().toISOString(),
-      modelo: etiq ? etiq.modelo : 'VORTEX-M4',
+      modelo: etiq ? etiq.modelo : 'Linha A',
       tamanho: etiq ? etiq.tamanho : '58',
       unidade: etiq ? etiq.unidade : 'UNIDADE',
     };

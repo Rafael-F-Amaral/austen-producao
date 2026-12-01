@@ -148,7 +148,7 @@ export function createSupabaseProxyRouter(): Router {
         const etiq = etiquetasDb.find((e) => Number(e.id) === Number(item.etiqueta_id));
         registroCaixasDb.push({
           ...newItem,
-          modelo: etiq ? etiq.modelo : 'VORTEX-M4',
+          modelo: etiq ? etiq.modelo : 'Linha A',
           tamanho: etiq ? etiq.tamanho : '58',
           unidade: etiq ? etiq.unidade : 'UNIDADE',
         });
@@ -239,10 +239,10 @@ export function createSupabaseProxyRouter(): Router {
     if (table === 'maquinas_config' || table === 'apontamento_maquinas_config') {
       const maquinasConfigMock = [
         { num_maquina: 'MQ-01', tipo_maquina: 'CNC' },
-        { num_maquina: 'MQ-02', tipo_maquina: 'PRENSA SERVO' },
-        { num_maquina: 'MQ-03', tipo_maquina: 'TORQUÍMETRO' },
-        { num_maquina: 'MQ-04', tipo_maquina: 'SOLDA LASER' },
-        { num_maquina: '40', tipo_maquina: 'TESTE HIDRÁULICO' },
+        { num_maquina: 'MQ-02', tipo_maquina: 'Prensa' },
+        { num_maquina: 'MQ-03', tipo_maquina: 'Torquímetro' },
+        { num_maquina: 'MQ-04', tipo_maquina: 'Solda' },
+        { num_maquina: '40', tipo_maquina: 'Teste' },
       ];
       return res.json(applyMockFilters(maquinasConfigMock));
     }

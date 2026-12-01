@@ -23,7 +23,7 @@ export interface Apontamento {
   apontadora: string; // e.g. "PATRÍCIA VIANA (AP-01)"
   maquina: string; // MQ-01
   operadora: string; // RICARDO NOGUEIRA
-  processo: string; // USINAGEM CNC, PRENSAGEM, METROLOGIA, DIVERSOS
+  processo: string; // CNC, Prensa, Torquímetro, Solda, Teste, DIVERSOS
   quantidade: number;
   status: 'validado' | 'rejeitado' | 'analise' | 'ativa' | string;
   producao_conforme?: number;

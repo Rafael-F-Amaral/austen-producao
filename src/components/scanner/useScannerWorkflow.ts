@@ -369,11 +369,11 @@ export function useScannerWorkflow({
           ops.map((p) => p.operacao_nome).filter(Boolean).length > 0
             ? ops.map((p) => p.operacao_nome).filter(Boolean)
             : [
-                'USINAGEM CNC',
-                'PRENSAGEM SERVO',
-                'TORQUEAMENTO',
-                'SOLDA LASER',
-                'TESTE HIDRÁULICO',
+                'Usinagem da Haste',
+                'Prensagem do Mancal',
+                'Aperto do Flange',
+                'Solda da Carcaça',
+                'Teste de Pressão',
               ];
 
         const maquinasFakes: Array<Omit<SessaoTrabalhoRow, 'id' | 'created_at'>> = [];

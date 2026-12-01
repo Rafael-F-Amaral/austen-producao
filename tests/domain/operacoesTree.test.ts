@@ -11,48 +11,48 @@ import {
 import type { OperacaoItem } from '../../src/types/scanner';
 
 const SAMPLE_OPS: OperacaoItem[] = [
-  { operacao_nome: 'TORQUEAMENTO FLANGE VORTEX-M4', categoria_nome: 'MÓDULOS HIDRÁULICOS', tipo_maquina: 'CNC' },
-  { operacao_nome: 'USINAGEM HASTE ATUADOR SOLARIS-H8', categoria_nome: 'ATUADORES LINEARES', tipo_maquina: 'USINAGEM' },
-  { operacao_nome: 'CALIBRAÇÃO SENSOR INDUTIVO SOLARIS-H8', categoria_nome: 'DIVERSOS', tipo_maquina: 'TESTE HIDRÁULICO' },
-  { operacao_nome: 'CONJUNTO SERVO KRONOS-V9', categoria_nome: 'DIVERSOS', tipo_maquina: 'CNC' },
-  { operacao_nome: 'SOLDA CARCAÇA PAINEL CLP', categoria_nome: 'DIVERSOS', tipo_maquina: 'SOLDA LASER' },
-  { operacao_nome: 'TESTE ESTANQUEIDADE VÁLVULA', categoria_nome: 'GERAL', tipo_maquina: 'TESTE HIDRÁULICO' },
-  { operacao_nome: 'MONTAGEM CHICOTE BLINDADO', categoria_nome: 'DIVERSOS', tipo_maquina: 'PRENSA SERVO' },
-  { operacao_nome: 'INSPEÇÃO MECÂNICA GENÉRICA', categoria_nome: 'DIVERSOS', tipo_maquina: 'CNC' },
+  { operacao_nome: 'Aperto do Flange', categoria_nome: 'Hidráulica', tipo_maquina: 'CNC' },
+  { operacao_nome: 'Usinagem da Haste', categoria_nome: 'Atuadores', tipo_maquina: 'Usinagem' },
+  { operacao_nome: 'Ajuste do Sensor', categoria_nome: 'DIVERSOS', tipo_maquina: 'Teste' },
+  { operacao_nome: 'Montagem do Motor', categoria_nome: 'DIVERSOS', tipo_maquina: 'CNC' },
+  { operacao_nome: 'Solda da Carcaça', categoria_nome: 'DIVERSOS', tipo_maquina: 'Solda' },
+  { operacao_nome: 'Calibração de Válvula', categoria_nome: 'GERAL', tipo_maquina: 'Teste' },
+  { operacao_nome: 'Montagem do Cabo', categoria_nome: 'DIVERSOS', tipo_maquina: 'Prensa' },
+  { operacao_nome: 'Inspeção Mecânica', categoria_nome: 'DIVERSOS', tipo_maquina: 'CNC' },
 ];
 
 describe('operacoesTree', () => {
   it('classifica subcategorias de DIVERSOS corretamente', () => {
-    expect(classifyDiversosSubcategory('CONJUNTO SERVO KRONOS-V9')).toBe('CONJUNTOS SERVO');
-    expect(classifyDiversosSubcategory('USINAGEM CORPO MANIFOLD')).toBe('MANIFOLDS VORTEX-M4');
-    expect(classifyDiversosSubcategory('CALIBRAÇÃO SENSOR SOLARIS-H8')).toBe('SENSORES SOLARIS-H8');
-    expect(classifyDiversosSubcategory('MONTAGEM CHICOTE BLINDADO')).toBe('CHICOTES APEX-S2');
-    expect(classifyDiversosSubcategory('SUBCONJUNTO NIMBUS-P6')).toBe('SUBCONJUNTOS NIMBUS-P6');
-    expect(classifyDiversosSubcategory('SOLDA CARCAÇA PAINEL')).toBe('PAINÉIS DE CONTROLE');
-    expect(classifyDiversosSubcategory('TESTE ESTANQUEIDADE VÁLVULA')).toBe('VÁLVULAS PROPORCIONAIS');
-    expect(classifyDiversosSubcategory('OPERACAO ALEATORIA')).toBe('OUTROS DIVERSOS');
+    expect(classifyDiversosSubcategory('Montagem do Motor')).toBe('Motores');
+    expect(classifyDiversosSubcategory('Usinagem do Corpo')).toBe('Blocos');
+    expect(classifyDiversosSubcategory('Ajuste do Sensor')).toBe('Sensores');
+    expect(classifyDiversosSubcategory('Montagem do Cabo')).toBe('Cabos');
+    expect(classifyDiversosSubcategory('Solda do Terminal')).toBe('Terminais');
+    expect(classifyDiversosSubcategory('Solda da Carcaça')).toBe('Painéis');
+    expect(classifyDiversosSubcategory('Calibração de Válvula')).toBe('Válvulas');
+    expect(classifyDiversosSubcategory('Operação Aleatória')).toBe('Outros');
   });
 
   it('gera caminhos de pasta e estrutura em árvore com ordenação ponderada', () => {
-    expect(getOpFolderPath(SAMPLE_OPS[0])).toBe('MÓDULOS HIDRÁULICOS');
-    expect(getOpFolderPath(SAMPLE_OPS[2])).toBe('DIVERSOS > SENSORES SOLARIS-H8');
+    expect(getOpFolderPath(SAMPLE_OPS[0])).toBe('Hidráulica');
+    expect(getOpFolderPath(SAMPLE_OPS[2])).toBe('DIVERSOS > Sensores');
 
     const tree = buildOperacoesFolderTree(SAMPLE_OPS);
-    expect(getRootCategories(tree)).toEqual(['MÓDULOS HIDRÁULICOS', 'ATUADORES LINEARES', 'DIVERSOS']);
+    expect(getRootCategories(tree)).toEqual(['Hidráulica', 'Atuadores', 'DIVERSOS']);
 
     const subs = getDiversosSubfolders(tree);
-    expect(subs.indexOf('VÁLVULAS PROPORCIONAIS')).toBeLessThan(subs.indexOf('PAINÉIS DE CONTROLE'));
-    expect(subs.indexOf('PAINÉIS DE CONTROLE')).toBeLessThan(subs.indexOf('SENSORES SOLARIS-H8'));
-    expect(subs[subs.length - 1]).toBe('OUTROS DIVERSOS');
+    expect(subs.indexOf('Válvulas')).toBeLessThan(subs.indexOf('Painéis'));
+    expect(subs.indexOf('Painéis')).toBeLessThan(subs.indexOf('Sensores'));
+    expect(subs[subs.length - 1]).toBe('Outros');
   });
 
   it('pesquisa operações ignorando acentos e filtrando por tipo de máquina no 2º processo', () => {
-    const found = searchOperacoes(SAMPLE_OPS, 'torqueamento');
+    const found = searchOperacoes(SAMPLE_OPS, 'aperto');
     expect(found).toHaveLength(1);
-    expect(found[0].operacao_nome).toBe('TORQUEAMENTO FLANGE VORTEX-M4');
+    expect(found[0].operacao_nome).toBe('Aperto do Flange');
 
-    const filtered2nd = filterSegundoProcessoOps(SAMPLE_OPS, 'USINAGEM', 'atuador');
+    const filtered2nd = filterSegundoProcessoOps(SAMPLE_OPS, 'Usinagem', 'haste');
     expect(filtered2nd).toHaveLength(1);
-    expect(filtered2nd[0].operacao_nome).toBe('USINAGEM HASTE ATUADOR SOLARIS-H8');
+    expect(filtered2nd[0].operacao_nome).toBe('Usinagem da Haste');
   });
 });
