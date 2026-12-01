@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-server
+.git
+.env*
+*.log
+.npm
+npm-debug.log
+src-tauri/target
+src-tauri/gen
+coverage

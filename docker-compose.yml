@@ -1,0 +1,7 @@
+services:
+  app-apontamento:
+    build: .
+    container_name: app-apontamento
+    restart: always
+    ports:
+      - "3001:80"

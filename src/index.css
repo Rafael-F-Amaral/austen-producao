@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700;800&family=Gugi&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-gugi: "Gugi", cursive;
+  
+  --animate-sidebar-orbit-cw: sidebar-orbit-cw 12s linear infinite;
+  --animate-sidebar-orbit-ccw: sidebar-orbit-ccw 16s linear infinite;
+  --animate-sidebar-orbit-slow: sidebar-orbit-cw 32s linear infinite;
+
+  /* Brand Palette for #5ccb5f */
+  --color-purple-50: #f0fbf1;
+  --color-purple-100: #dcf6de;
+  --color-purple-200: #bbedbf;
+  --color-purple-300: #8de091;
+  --color-purple-400: #5ccb5f;
+  --color-purple-500: #5ccb5f;
+  --color-purple-600: #48b84b;
+  --color-purple-700: #38943b;
+  --color-purple-800: #2c752f;
+  --color-purple-900: #1b471c;
+  --color-purple-950: #0d260e;
+
+  /* Explicit brand colors */
+  --color-primary: #5ccb5f;
+  --color-primary-hover: #48b84b;
+  
+  @keyframes sidebar-orbit-cw {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes sidebar-orbit-ccw {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+}
+
+:root {
+  --module-accent: #5ccb5f;
+}
+
+/* Base scrollbar styles styled beautifully inside our palette */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #5ccb5f rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5ccb5f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #48b84b;
+}
+
+/* Custom dark scrollbar utility */
+.custom-scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+
+.custom-scroll-dark::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll-dark::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+
+.custom-scroll-dark::-webkit-scrollbar-thumb:hover {
+  background: #27272a;
+}
+
+@keyframes slow-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slow-rotate-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-orbit-rotate {
+  animation: slow-rotate 180s linear infinite;
+}
+
+.animate-orbit-rotate-reverse {
+  animation: slow-rotate-reverse 240s linear infinite;
+}
+
+.animate-orbit-rotate-slow {
+  animation: slow-rotate 360s linear infinite;
+}
+
+.animate-orbit-rotate-galaxy {
+  animation: slow-rotate-reverse 480s linear infinite;
+}
