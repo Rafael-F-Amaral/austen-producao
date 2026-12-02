@@ -265,37 +265,6 @@ export default function LoginScreen({
               </span>
             )}
           </button>
-
-          <button
-            id="demo-quick-login-btn"
-            type="button"
-            disabled={loading || success}
-            onClick={async () => {
-              setLoading(true);
-              setError(null);
-              try {
-                const demoEmail = 'patricia.turno1@austen.demo';
-                setEmail(demoEmail);
-                const loggedUser = await loginHibrido(demoEmail);
-                setSuccess(true);
-                if (addToast) {
-                  addToast('Modo Demo ativado! Entrando...', 'success');
-                }
-                if (loginTimerRef.current) clearTimeout(loginTimerRef.current);
-                loginTimerRef.current = setTimeout(() => {
-                  onLoginSuccess(loggedUser);
-                  setLoading(false);
-                }, 250);
-              } catch (err) {
-                const msg = err instanceof Error ? err.message : 'Falha ao iniciar Demo.';
-                setError(msg);
-                setLoading(false);
-              }
-            }}
-            className="w-full py-2.5 px-4 rounded-xl font-mono text-xs font-bold tracking-wider uppercase text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/35 hover:bg-[#06B6D4]/20 hover:border-[#06B6D4] active:scale-[0.99] transition-all duration-200 cursor-pointer disabled:opacity-50 select-none"
-          >
-            Acessar Demo (1 clique)
-          </button>
         </form>
       </motion.div>
     </div>
