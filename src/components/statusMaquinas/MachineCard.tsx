@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { getMachineCurrentStatus } from '../../domain/statusMaquinas';
 import type { CronogramaPausaRow } from '../../types/database';
 import type { Maquina } from '../../types/supervisao';
@@ -31,8 +31,8 @@ export const MachineCard = React.memo(function MachineCard({
 
   if (isProducing) {
     borderClass =
-      'border-[#05DF72]/40 bg-[#07130F] hover:border-[#05DF72]/70 shadow-[0_4px_16px_rgba(5,223,114,0.06)]';
-    statusBadgeClass = 'bg-[#05DF72]/15 border-[#05DF72]/40 text-[#05DF72]';
+      'border-[#22D3EE]/40 bg-[#07130F] hover:border-[#22D3EE]/70 shadow-[0_4px_16px_rgba(34,211,238,0.06)]';
+    statusBadgeClass = 'bg-[#22D3EE]/15 border-[#22D3EE]/40 text-[#22D3EE]';
   } else if (isWaitingFin) {
     borderClass =
       'border-amber-500/40 bg-[#141007] hover:border-amber-400/70 shadow-[0_4px_16px_rgba(245,158,11,0.06)]';

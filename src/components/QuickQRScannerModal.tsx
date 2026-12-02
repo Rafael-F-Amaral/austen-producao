@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { ArrowRight, Camera, Clipboard, X } from 'lucide-react';
 import { useBodyScrollLock } from '../lib/useBodyScrollLock';
@@ -125,7 +125,7 @@ export default function QuickQRScannerModal({
   return (
     <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 select-none">
       <div className="w-full max-w-sm bg-[#090C14] border border-white/[0.12] rounded-2xl p-4 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.9)] flex flex-col gap-3.5 relative overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-36 h-36 bg-[#05DF72]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-36 h-36 bg-[#22D3EE]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
           <div>
@@ -155,23 +155,23 @@ export default function QuickQRScannerModal({
 
           <div className="absolute inset-4 pointer-events-none z-10 flex flex-col justify-between">
             <div className="flex justify-between items-start">
-              <span className="w-4 h-4 border-t-2 border-l-2 border-[#05DF72] rounded-tl-sm" />
-              <span className="w-4 h-4 border-t-2 border-r-2 border-[#05DF72] rounded-tr-sm" />
+              <span className="w-4 h-4 border-t-2 border-l-2 border-[#22D3EE] rounded-tl-sm" />
+              <span className="w-4 h-4 border-t-2 border-r-2 border-[#22D3EE] rounded-tr-sm" />
             </div>
 
             {cameraDisponivel && (
-              <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#05DF72] to-transparent shadow-[0_0_10px_#05DF72] animate-pulse" />
+              <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent shadow-[0_0_10px_#22D3EE] animate-pulse" />
             )}
 
             <div className="flex justify-between items-end">
-              <span className="w-4 h-4 border-b-2 border-l-2 border-[#05DF72] rounded-bl-sm" />
-              <span className="w-4 h-4 border-b-2 border-r-2 border-[#05DF72] rounded-br-sm" />
+              <span className="w-4 h-4 border-b-2 border-l-2 border-[#22D3EE] rounded-bl-sm" />
+              <span className="w-4 h-4 border-b-2 border-r-2 border-[#22D3EE] rounded-br-sm" />
             </div>
           </div>
 
           {cameraDisponivel && (
             <div className="absolute top-2 left-2 z-20 pointer-events-none flex items-center gap-1.5 bg-black/70 backdrop-blur-md border border-white/[0.08] px-2 py-0.5 rounded text-[9px] font-mono text-zinc-300">
-              <span className="font-bold tracking-wider text-[#05DF72]">SENSOR ATIVO</span>
+              <span className="font-bold tracking-wider text-[#22D3EE]">SENSOR ATIVO</span>
             </div>
           )}
 
@@ -180,7 +180,7 @@ export default function QuickQRScannerModal({
               <div className="w-12 h-12 rounded-xl bg-black/50 border border-white/[0.08] flex items-center justify-center text-zinc-300 mb-2">
                 <Camera
                   size={24}
-                  className={permissaoNegada ? 'text-rose-400' : 'text-[#05DF72] animate-pulse'}
+                  className={permissaoNegada ? 'text-rose-400' : 'text-[#22D3EE] animate-pulse'}
                 />
               </div>
               <span
@@ -225,7 +225,7 @@ export default function QuickQRScannerModal({
                     setPermissaoNegada(true);
                   }
                 }}
-                className="mt-3 px-3.5 py-1.5 bg-[#05DF72] hover:bg-[#04c463] text-black text-[10px] font-mono font-extrabold uppercase rounded-lg border border-[#05DF72]/40 shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+                className="mt-3 px-3.5 py-1.5 bg-[#22D3EE] hover:bg-[#0891B2] text-black text-[10px] font-mono font-extrabold uppercase rounded-lg border border-[#22D3EE]/40 shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
               >
                 <Camera size={12} />
                 <span>ATIVAR SENSOR DE VÍDEO</span>
@@ -242,7 +242,7 @@ export default function QuickQRScannerModal({
                 placeholder="Código curto ou Máquina (Ex: 11)"
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value)}
-                className="w-full bg-black/60 border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                className="w-full bg-black/60 border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
               />
               <button
                 type="button"
@@ -256,7 +256,7 @@ export default function QuickQRScannerModal({
 
             <button
               type="submit"
-              className="px-3.5 py-2 bg-[#05DF72] hover:bg-[#04c463] text-black rounded-lg text-xs font-mono font-extrabold uppercase cursor-pointer transition-all active:scale-95 flex items-center gap-1 shadow-sm shrink-0"
+              className="px-3.5 py-2 bg-[#22D3EE] hover:bg-[#0891B2] text-black rounded-lg text-xs font-mono font-extrabold uppercase cursor-pointer transition-all active:scale-95 flex items-center gap-1 shadow-sm shrink-0"
             >
               <span>OK</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import { MachineCard } from './statusMaquinas/MachineCard';
+﻿import { MachineCard } from './statusMaquinas/MachineCard';
 import { useStatusMaquinas } from './statusMaquinas/useStatusMaquinas';
 
 export default function StatusMaquinas() {
@@ -22,7 +22,7 @@ export default function StatusMaquinas() {
         id="status-maquinas-loading"
       >
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-[#5ccb5f] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-[#06B6D4] border-t-transparent rounded-full animate-spin" />
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 font-bold">
             Carregando Telemetria...
           </p>
@@ -45,7 +45,7 @@ export default function StatusMaquinas() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#05DF72]/10 border border-[#05DF72]/30 text-[#05DF72] text-xs font-mono font-bold">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-[#22D3EE] text-xs font-mono font-bold">
             <span>{telemetryCounts.prod} EM PRODUÇÃO</span>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold">

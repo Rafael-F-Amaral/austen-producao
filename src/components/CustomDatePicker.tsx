@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+﻿import React, { useState, useRef } from 'react';
 import { Calendar as CalendarIcon, X } from 'lucide-react';
 import { formatarDataBr, normalizeDate } from '../lib/dateUtils';
 
@@ -177,7 +177,7 @@ export default function CustomDatePicker({
         onBlur={handleBlur}
         placeholder={placeholder}
         maxLength={10}
-        className="w-full bg-zinc-950 border border-zinc-700/80 hover:border-[#5ccb5f]/60 focus:border-[#5ccb5f] rounded-lg pl-2.5 pr-14 py-1 text-xs font-mono font-bold text-zinc-100 placeholder:text-zinc-600 focus:outline-none transition-colors shadow-inner tracking-wider"
+        className="w-full bg-zinc-950 border border-zinc-700/80 hover:border-[#06B6D4]/60 focus:border-[#06B6D4] rounded-lg pl-2.5 pr-14 py-1 text-xs font-mono font-bold text-zinc-100 placeholder:text-zinc-600 focus:outline-none transition-colors shadow-inner tracking-wider"
         title="Formato brasileiro: Dia/Mês/Ano (ex: 05/10/2026)"
       />
 
@@ -198,10 +198,10 @@ export default function CustomDatePicker({
         <button
           type="button"
           onClick={openCalendarPicker}
-          className="p-1 text-zinc-400 hover:text-[#5ccb5f] rounded hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="p-1 text-zinc-400 hover:text-[#06B6D4] rounded hover:bg-zinc-800 transition-colors cursor-pointer"
           title="Abrir calendário (O dia vem primeiro: DD/MM/AAAA)"
         >
-          <CalendarIcon size={13} className="text-[#5ccb5f]" />
+          <CalendarIcon size={13} className="text-[#06B6D4]" />
         </button>
       </div>
 

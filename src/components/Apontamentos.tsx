@@ -1,4 +1,4 @@
-import { AnimatePresence } from 'motion/react';
+﻿import { AnimatePresence } from 'motion/react';
 import { Filter, Loader2, X } from 'lucide-react';
 import { ApontamentoBlockCard } from './apontamentos/ApontamentoBlockCard';
 import { ApontamentoDetailDrawer } from './apontamentos/ApontamentoDetailDrawer';
@@ -111,7 +111,7 @@ export default function Apontamentos() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 text-zinc-500 gap-3 font-mono text-xs">
-            <Loader2 className="animate-spin text-[#05DF72]" size={24} />
+            <Loader2 className="animate-spin text-[#22D3EE]" size={24} />
             <span>CARREGANDO HISTÓRICO...</span>
           </div>
         ) : (
@@ -150,7 +150,7 @@ export default function Apontamentos() {
                       setFilterMachine('');
                       setPage(0);
                     }}
-                    className="px-4 py-2 bg-[#05DF72]/15 hover:bg-[#05DF72]/25 text-[#05DF72] border border-[#05DF72]/40 rounded-xl font-bold text-xs uppercase transition-all cursor-pointer inline-flex items-center gap-2"
+                    className="px-4 py-2 bg-[#22D3EE]/15 hover:bg-[#22D3EE]/25 text-[#22D3EE] border border-[#22D3EE]/40 rounded-xl font-bold text-xs uppercase transition-all cursor-pointer inline-flex items-center gap-2"
                   >
                     <X size={13} />
                     <span>Limpar Filtros e Mostrar Todos</span>

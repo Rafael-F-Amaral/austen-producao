@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -24,7 +24,7 @@ export default function LoginScreen({
     () =>
       localStorage.getItem('saved_email') ||
       localStorage.getItem('austen_saved_email') ||
-      'admin@austen.local'
+      'patricia.turno1@austen.demo'
   );
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -101,7 +101,7 @@ export default function LoginScreen({
     setLoading(true);
     setError(null);
 
-    const cleanEmail = (email.trim() || 'admin@austen.local').toLowerCase();
+    const cleanEmail = (email.trim() || 'patricia.turno1@austen.demo').toLowerCase();
 
     try {
       const loggedUser = await loginHibrido(cleanEmail);
@@ -146,11 +146,11 @@ export default function LoginScreen({
         className={`w-full rounded-2xl border p-5 md:p-6 transition-all duration-300 relative overflow-hidden
           ${
             isDark
-              ? 'bg-[#0a0a0a] border-neutral-800 text-white shadow-2xl shadow-neutral-950/80 hover:border-[#5ccb5f]/40'
-              : 'bg-white border-neutral-300/90 text-black shadow-2xl shadow-neutral-300/40 ring-1 ring-[#000000]/5 hover:border-[#5ccb5f]/40'
+              ? 'bg-[#0a0a0a] border-neutral-800 text-white shadow-2xl shadow-neutral-950/80 hover:border-[#06B6D4]/40'
+              : 'bg-white border-neutral-300/90 text-black shadow-2xl shadow-neutral-300/40 ring-1 ring-[#000000]/5 hover:border-[#06B6D4]/40'
           }`}
       >
-        <div id="card-top-accent" className="absolute top-0 left-0 right-0 h-[3px] bg-[#5ccb5f]" />
+        <div id="card-top-accent" className="absolute top-0 left-0 right-0 h-[3px] bg-[#06B6D4]" />
 
         <div
           className="flex flex-col items-center justify-center text-center relative overflow-hidden mb-6 mt-1 rounded-xl bg-neutral-950/40 py-6 border border-neutral-800/60"
@@ -163,10 +163,10 @@ export default function LoginScreen({
               className="h-10 w-auto object-contain mb-1.5"
             />
             <span
-              className="text-xs font-bold tracking-[0.3em] text-[#5ccb5f] uppercase font-mono"
+              className="text-xs font-bold tracking-[0.3em] text-[#06B6D4] uppercase font-mono"
               id="login-producao-subtitle"
             >
-              Apontamento
+              Produção
             </span>
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function LoginScreen({
               animate={{ opacity: 1, height: 'auto' }}
               className="mb-6 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-center justify-center gap-2"
             >
-              <Loader2 className="w-4 h-4 animate-spin shrink-0 text-[#5ccb5f]" />
+              <Loader2 className="w-4 h-4 animate-spin shrink-0 text-[#06B6D4]" />
               <span className="font-medium text-xs md:text-sm">
                 Acesso autorizado. Entrando no sistema...
               </span>
@@ -218,13 +218,13 @@ export default function LoginScreen({
                 type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@austen.local"
+                placeholder="patricia.turno1@austen.demo"
                 disabled={loading || success}
                 className={`block w-full pl-10 pr-4 py-2.5 rounded-lg border text-sm transition-all duration-300 focus:outline-none focus:ring-1 font-sans
                   ${
                     isDark
-                      ? 'bg-neutral-900 border-neutral-800 text-white placeholder-neutral-600 focus:border-[#5ccb5f] focus:ring-[#5ccb5f]'
-                      : 'bg-white border-neutral-300 hover:border-neutral-400 text-black placeholder-neutral-400 focus:border-[#5ccb5f] focus:ring-[#5ccb5f] shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] focus:shadow-none'
+                      ? 'bg-neutral-900 border-neutral-800 text-white placeholder-neutral-600 focus:border-[#06B6D4] focus:ring-[#06B6D4]'
+                      : 'bg-white border-neutral-300 hover:border-neutral-400 text-black placeholder-neutral-400 focus:border-[#06B6D4] focus:ring-[#06B6D4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] focus:shadow-none'
                   }`}
               />
             </div>
@@ -237,7 +237,7 @@ export default function LoginScreen({
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               disabled={loading || success}
-              className="accent-[#5ccb5f] rounded cursor-pointer w-3.5 h-3.5"
+              className="accent-[#06B6D4] rounded cursor-pointer w-3.5 h-3.5"
             />
             <label
               htmlFor="remember-me"
@@ -251,19 +251,50 @@ export default function LoginScreen({
             id="login-submit-btn"
             type="submit"
             disabled={loading || success}
-            className="group w-full relative flex items-center justify-center gap-3 py-3 px-5 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-[0.15em] uppercase text-zinc-100 bg-[#0E121B] border border-zinc-700/80 hover:border-[#5ccb5f] hover:text-white hover:bg-gradient-to-r hover:from-[#151924] hover:to-[#0d1b10] hover:shadow-[0_0_25px_rgba(92,203,95,0.25)] active:scale-[0.99] transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:pointer-events-none mt-2 select-none overflow-hidden"
+            className="group w-full relative flex items-center justify-center gap-3 py-3 px-5 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-[0.15em] uppercase text-zinc-100 bg-[#0E121B] border border-zinc-700/80 hover:border-[#06B6D4] hover:text-white hover:bg-gradient-to-r hover:from-[#151924] hover:to-[#0d1b10] hover:shadow-[0_0_25px_rgba(6,182,212,0.25)] active:scale-[0.99] transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:pointer-events-none mt-2 select-none overflow-hidden"
           >
-            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 bg-[#5ccb5f] rounded-r group-hover:h-full transition-all duration-300" />
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 bg-[#06B6D4] rounded-r group-hover:h-full transition-all duration-300" />
 
             <span className="text-center">Entrar no Sistema</span>
 
             {loading ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#5ccb5f] shrink-0" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#06B6D4] shrink-0" />
             ) : (
-              <span className="text-white group-hover:text-[#5ccb5f] group-hover:translate-x-1 transition-all duration-300 font-mono text-lg font-bold shrink-0">
+              <span className="text-white group-hover:text-[#06B6D4] group-hover:translate-x-1 transition-all duration-300 font-mono text-lg font-bold shrink-0">
                 →
               </span>
             )}
+          </button>
+
+          <button
+            id="demo-quick-login-btn"
+            type="button"
+            disabled={loading || success}
+            onClick={async () => {
+              setLoading(true);
+              setError(null);
+              try {
+                const demoEmail = 'patricia.turno1@austen.demo';
+                setEmail(demoEmail);
+                const loggedUser = await loginHibrido(demoEmail);
+                setSuccess(true);
+                if (addToast) {
+                  addToast('Modo Demo ativado! Entrando...', 'success');
+                }
+                if (loginTimerRef.current) clearTimeout(loginTimerRef.current);
+                loginTimerRef.current = setTimeout(() => {
+                  onLoginSuccess(loggedUser);
+                  setLoading(false);
+                }, 250);
+              } catch (err) {
+                const msg = err instanceof Error ? err.message : 'Falha ao iniciar Demo.';
+                setError(msg);
+                setLoading(false);
+              }
+            }}
+            className="w-full py-2.5 px-4 rounded-xl font-mono text-xs font-bold tracking-wider uppercase text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/35 hover:bg-[#06B6D4]/20 hover:border-[#06B6D4] active:scale-[0.99] transition-all duration-200 cursor-pointer disabled:opacity-50 select-none"
+          >
+            Acessar Demo (1 clique)
           </button>
         </form>
       </motion.div>

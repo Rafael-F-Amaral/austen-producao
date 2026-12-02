@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+﻿import { ChevronDown } from 'lucide-react';
 import { formatarDataBr } from '../../lib/dateUtils';
 
 interface HistoricoFiltersDeckProps {
@@ -57,7 +57,7 @@ export function HistoricoFiltersDeck({
                 setFiltroMaquina('');
                 onResetGroups();
               }}
-              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer"
+              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer"
             >
               <option value="">Todas as Apontadoras ({totalDateFiltered})</option>
               {nomesApontadorasDisponiveis.map((nome) => {
@@ -87,7 +87,7 @@ export function HistoricoFiltersDeck({
                 setFiltroMaquina('');
                 onResetGroups();
               }}
-              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer"
+              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer"
             >
               {listaDatas.map((d) => {
                 const count = contagemPorData.get(d) || 0;
@@ -117,7 +117,7 @@ export function HistoricoFiltersDeck({
                 setFiltroOperadora(e.target.value);
                 onResetGroups();
               }}
-              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer truncate"
+              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer truncate"
             >
               <option value="">Todas as Operadoras ({operadorasEscaneadas.length})</option>
               {operadorasEscaneadas.map((op) => (
@@ -142,7 +142,7 @@ export function HistoricoFiltersDeck({
                 setFiltroMaquina(e.target.value);
                 onResetGroups();
               }}
-              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer truncate"
+              className="w-full appearance-none bg-[#0E131F] border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 pr-8 text-xs font-mono font-semibold text-zinc-200 focus:outline-none transition-colors cursor-pointer truncate"
             >
               <option value="">Todas as Máquinas ({maquinasEscaneadas.length})</option>
               {maquinasEscaneadas.map((m) => (

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, X } from 'lucide-react';
 
 interface SearchableSelectProps {
@@ -40,8 +40,8 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           className={`w-full bg-[#121620] border-2 rounded-lg pl-3.5 pr-9 py-2.5 text-xs font-bold text-left transition-all shadow-sm flex items-center justify-between cursor-pointer ${
-            value ? 'border-[#05DF72] text-white' : 'border-zinc-600 hover:border-zinc-500 text-zinc-400'
-          } ${isOpen ? 'border-[#05DF72] ring-1 ring-[#05DF72]/50' : ''}`}
+            value ? 'border-[#22D3EE] text-white' : 'border-zinc-600 hover:border-zinc-500 text-zinc-400'
+          } ${isOpen ? 'border-[#22D3EE] ring-1 ring-[#22D3EE]/50' : ''}`}
         >
           <span className={`truncate ${value ? 'text-white' : 'text-zinc-500'}`}>
             {value || placeholder}
@@ -72,7 +72,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
             <ChevronDown
               size={14}
               className={`transition-transform duration-200 ${
-                isOpen ? 'rotate-180 text-[#05DF72]' : ''
+                isOpen ? 'rotate-180 text-[#22D3EE]' : ''
               }`}
             />
           </button>
@@ -104,12 +104,12 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
                   }}
                   className={`w-full text-left px-3.5 py-2.5 text-xs font-bold transition-colors cursor-pointer flex items-center justify-between ${
                     isSelected
-                      ? 'bg-[#05DF72]/15 text-[#05DF72]'
+                      ? 'bg-[#22D3EE]/15 text-[#22D3EE]'
                       : 'hover:bg-zinc-800 text-zinc-200 hover:text-white'
                   }`}
                 >
                   <span>{opt}</span>
-                  {isSelected && <CheckCircle2 size={13} className="text-[#05DF72]" />}
+                  {isSelected && <CheckCircle2 size={13} className="text-[#22D3EE]" />}
                 </button>
               );
             })

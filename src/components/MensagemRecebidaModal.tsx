@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Clock, MessageSquare, User, X } from 'lucide-react';
 import { playNotificationSound } from '../lib/audio';
@@ -195,15 +195,15 @@ export default function MensagemRecebidaModal({ user }: Props) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="w-full max-w-md bg-zinc-950 border-2 border-[#5ccb5f] rounded-2xl shadow-[0_0_50px_rgba(92,203,95,0.25)] p-6 space-y-5 font-mono relative overflow-hidden"
+            className="w-full max-w-md bg-zinc-950 border-2 border-[#06B6D4] rounded-2xl shadow-[0_0_50px_rgba(6,182,212,0.25)] p-6 space-y-5 font-mono relative overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#5ccb5f]/15 border border-[#5ccb5f]/40 flex items-center justify-center text-[#5ccb5f] shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#06B6D4]/15 border border-[#06B6D4]/40 flex items-center justify-center text-[#06B6D4] shrink-0">
                   <MessageSquare size={22} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#5ccb5f] block">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#06B6D4] block">
                     Nova Mensagem Recebida
                   </span>
                   <div className="flex items-center gap-1.5 mt-0.5">
@@ -246,7 +246,7 @@ export default function MensagemRecebidaModal({ user }: Props) {
             <button
               type="button"
               onClick={fecharMensagemAtual}
-              className="w-full py-3.5 bg-[#5ccb5f] hover:bg-[#48b84b] active:scale-[0.99] text-black font-black uppercase tracking-widest text-sm rounded-xl shadow-lg shadow-[#5ccb5f]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-[#06B6D4] hover:bg-[#48b84b] active:scale-[0.99] text-black font-black uppercase tracking-widest text-sm rounded-xl shadow-lg shadow-[#06B6D4]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <CheckCircle2 size={18} />
               OK, Mensagem Lida

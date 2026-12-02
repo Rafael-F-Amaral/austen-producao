@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { LogOut, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Apontamentos from './components/Apontamentos';
@@ -90,7 +90,7 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
 
   return (
     <RealtimeProvider addToast={addToast}>
-      <div className="w-full min-h-screen flex flex-col relative z-10 bg-[#06080D] text-zinc-100 font-sans selection:bg-[#05DF72]/20">
+      <div className="w-full min-h-screen flex flex-col relative z-10 bg-[#06080D] text-zinc-100 font-sans selection:bg-[#22D3EE]/20">
         {/* SCANNER OVERLAY: ABRE DIRETAMENTE NA FRENTE DA TELA */}
         {activePath !== '/scanner-caixas' && isScannerOverlayOpen && (
           <ScannerCaixas
@@ -113,8 +113,8 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
                 alt="Austen"
                 className="h-6 w-auto object-contain"
               />
-              <span className="text-[9px] font-bold text-[#05DF72] tracking-[0.25em] uppercase font-sans mt-0.5 pl-0.5">
-                Apontamento
+              <span className="text-[9px] font-bold text-[#22D3EE] tracking-[0.25em] uppercase font-sans mt-0.5 pl-0.5">
+                Produção
               </span>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
                   onClick={() => handleNavigate(item.path)}
                   className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-all duration-200 cursor-pointer select-none ${
                     isActive
-                      ? 'bg-[#05DF72] text-black shadow-[0_0_15px_rgba(5,223,114,0.35)]'
+                      ? 'bg-[#22D3EE] text-black shadow-[0_0_15px_rgba(34,211,238,0.35)]'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
@@ -164,7 +164,7 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
                       Operador Conectado
                     </span>
                     <p className="text-xs font-bold text-white truncate font-mono mt-0.5" title={userEmail}>
-                      {userEmail || 'admin@austen.local'}
+                      {userEmail || 'patricia.turno1@austen.demo'}
                     </p>
                   </div>
 
@@ -183,7 +183,7 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
                           }}
                           className={`flex items-center justify-between px-3 py-2 rounded-lg font-mono text-xs transition-colors cursor-pointer ${
                             isActive
-                              ? 'bg-[#05DF72]/15 text-[#05DF72] font-bold border border-[#05DF72]/30'
+                              ? 'bg-[#22D3EE]/15 text-[#22D3EE] font-bold border border-[#22D3EE]/30'
                               : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
                           }`}
                         >
@@ -218,7 +218,7 @@ export default function Dashboard({ userEmail, onLogout, addToast }: DashboardPr
 
           <footer className="h-10 border-t border-white/[0.06] bg-[#07090E]/90 backdrop-blur-md text-[10px] font-mono flex items-center justify-between px-4 sm:px-6 text-zinc-500 shrink-0">
             <span>AUSTEN Industrial OS © 2026</span>
-            <span className="text-right text-[#05DF72] font-semibold">SISTEMA OPERACIONAL VER. 1.0.0</span>
+            <span className="text-right text-[#22D3EE] font-semibold">SISTEMA OPERACIONAL VER. 1.0.0</span>
           </footer>
         </main>
       </div>

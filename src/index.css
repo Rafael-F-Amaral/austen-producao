@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700;800&family=Gugi&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700;800&family=Gugi&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -10,13 +10,13 @@
   --animate-sidebar-orbit-ccw: sidebar-orbit-ccw 16s linear infinite;
   --animate-sidebar-orbit-slow: sidebar-orbit-cw 32s linear infinite;
 
-  /* Brand Palette for #5ccb5f */
+  /* Brand Palette for #06B6D4 */
   --color-purple-50: #f0fbf1;
   --color-purple-100: #dcf6de;
   --color-purple-200: #bbedbf;
   --color-purple-300: #8de091;
-  --color-purple-400: #5ccb5f;
-  --color-purple-500: #5ccb5f;
+  --color-purple-400: #06B6D4;
+  --color-purple-500: #06B6D4;
   --color-purple-600: #48b84b;
   --color-purple-700: #38943b;
   --color-purple-800: #2c752f;
@@ -24,7 +24,7 @@
   --color-purple-950: #0d260e;
 
   /* Explicit brand colors */
-  --color-primary: #5ccb5f;
+  --color-primary: #06B6D4;
   --color-primary-hover: #48b84b;
   
   @keyframes sidebar-orbit-cw {
@@ -38,13 +38,13 @@
 }
 
 :root {
-  --module-accent: #5ccb5f;
+  --module-accent: #06B6D4;
 }
 
 /* Base scrollbar styles styled beautifully inside our palette */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #5ccb5f rgba(0, 0, 0, 0.1);
+  scrollbar-color: #06B6D4 rgba(0, 0, 0, 0.1);
 }
 
 ::-webkit-scrollbar {
@@ -57,7 +57,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #5ccb5f;
+  background: #06B6D4;
   border-radius: 3px;
 }
 

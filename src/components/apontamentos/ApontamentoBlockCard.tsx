@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   calcularEarliestStart,
   sessionMatchesBlock,
@@ -118,7 +118,7 @@ export const ApontamentoBlockCard = React.memo(function ApontamentoBlockCard({
     <div
       className={`rounded-xl border relative mb-4 transition-all duration-200 overflow-clip transform-gpu backface-hidden ${
         isExpanded
-          ? 'bg-[#0E131F] border-[#05DF72]/50 shadow-[0_6px_30px_rgba(5,223,114,0.12)]'
+          ? 'bg-[#0E131F] border-[#22D3EE]/50 shadow-[0_6px_30px_rgba(34,211,238,0.12)]'
           : 'bg-[#0A0D15] border-white/[0.08] hover:border-white/20'
       }`}
     >
@@ -131,7 +131,7 @@ export const ApontamentoBlockCard = React.memo(function ApontamentoBlockCard({
             <span className="text-[10px] text-zinc-400 uppercase font-mono tracking-widest font-bold">
               Posto
             </span>
-            <span className="text-2xl md:text-3xl font-black font-mono text-[#05DF72] leading-tight">
+            <span className="text-2xl md:text-3xl font-black font-mono text-[#22D3EE] leading-tight">
               MÁQ{' '}
               {String(block.num_maquina || '').replace(/^(MQ[-_]0*|MÁQ:\s*0*|0*)/i, '') || '--'}
             </span>
@@ -143,7 +143,7 @@ export const ApontamentoBlockCard = React.memo(function ApontamentoBlockCard({
                 isSessionActive
                   ? isPassouDas17h
                     ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                    : 'bg-[#05DF72]/15 text-[#05DF72] border-[#05DF72]/40'
+                    : 'bg-[#22D3EE]/15 text-[#22D3EE] border-[#22D3EE]/40'
                   : 'bg-zinc-800/60 text-zinc-400 border-zinc-700/50'
               }`}
             >
@@ -214,7 +214,7 @@ export const ApontamentoBlockCard = React.memo(function ApontamentoBlockCard({
               </span>
 
               {aptNome && (
-                <span className="text-[10px] font-mono text-[#05DF72] bg-[#05DF72]/10 px-2 py-1 rounded-md border border-[#05DF72]/30">
+                <span className="text-[10px] font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-1 rounded-md border border-[#22D3EE]/30">
                   Apontado por: {aptNome}
                 </span>
               )}
@@ -242,11 +242,11 @@ export const ApontamentoBlockCard = React.memo(function ApontamentoBlockCard({
               </span>
             </div>
 
-            <div className="bg-[#06080E] border border-[#05DF72]/30 rounded-lg p-2.5 flex flex-col justify-center">
-              <span className="text-[9px] font-mono font-bold text-[#05DF72] uppercase tracking-wider">
+            <div className="bg-[#06080E] border border-[#22D3EE]/30 rounded-lg p-2.5 flex flex-col justify-center">
+              <span className="text-[9px] font-mono font-bold text-[#22D3EE] uppercase tracking-wider">
                 Prod. Confere
               </span>
-              <span className="text-sm md:text-base font-extrabold font-mono text-[#05DF72] tabular-nums">
+              <span className="text-sm md:text-base font-extrabold font-mono text-[#22D3EE] tabular-nums">
                 {somaProdConforme} <span className="text-[10px] font-sans text-zinc-400">PCS</span>
               </span>
             </div>

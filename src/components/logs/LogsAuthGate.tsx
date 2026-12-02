@@ -106,7 +106,7 @@ export function LogsAuthGate({
             className="w-full py-2 text-xs text-zinc-500 hover:text-zinc-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <ArrowLeft size={14} />
-            <span>Voltar ao Sistema de Apontamento</span>
+            <span>Voltar ao Austen Produção</span>
           </button>
         )}
       </div>

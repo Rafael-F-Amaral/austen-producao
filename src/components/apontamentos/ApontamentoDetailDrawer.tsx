@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Clock, Layers, PowerOff, X } from 'lucide-react';
 import { calcularMetaAlvo, type ApontamentoBlock } from '../../domain/agrupamentoApontamentos';
@@ -144,7 +144,7 @@ export function ApontamentoDetailDrawer({
         <div className="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <span className="text-[#05DF72] font-mono text-xs font-bold uppercase tracking-wider bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-900/40">
+              <span className="text-[#22D3EE] font-mono text-xs font-bold uppercase tracking-wider bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-900/40">
                 MÁQUINA {selectedBlock.num_maquina || 'N/A'}
               </span>
               <span className="text-zinc-500 font-mono text-xs">{selectedBlock.data}</span>
@@ -315,7 +315,7 @@ export function ApontamentoDetailDrawer({
 
           <div className="space-y-3">
             <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
-              <Layers size={12} className="text-[#05DF72]" />
+              <Layers size={12} className="text-[#22D3EE]" />
               <span>Contagens Individuais ({displayItens.length})</span>
             </div>
 
@@ -351,7 +351,7 @@ export function ApontamentoDetailDrawer({
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-100">
-                        <Clock size={12} className="text-[#05DF72]" />
+                        <Clock size={12} className="text-[#22D3EE]" />
                         <span>
                           {formattedTimeInicio} - {formattedTime}
                         </span>
@@ -363,7 +363,7 @@ export function ApontamentoDetailDrawer({
                         <span className="text-zinc-600 font-bold uppercase text-[10px]">
                           Duração
                         </span>
-                        <span className="text-[#05DF72] font-bold">
+                        <span className="text-[#22D3EE] font-bold">
                           {tempoProducaoReg || '0h 0m'}
                         </span>
                       </div>

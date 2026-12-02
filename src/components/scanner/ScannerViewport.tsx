@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Camera, Loader2 } from 'lucide-react';
 
 interface ScannerViewportProps {
@@ -36,7 +36,7 @@ export function ScannerViewport({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 max-w-6xl mx-auto w-full">
         <div>
           <h2 className="font-mono text-xl font-extrabold uppercase tracking-[0.16em] text-white flex items-center gap-2">
-            TERMINAL DE APONTAMENTO
+            TERMINAL DE PRODUÇÃO
           </h2>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function ScannerViewport({
         <div className="bg-[#0A0D15] border border-white/[0.08] rounded-2xl p-5 md:p-6 relative overflow-hidden shadow-2xl">
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-end">
-              <span className="text-[9px] font-mono font-bold text-[#05DF72] bg-[#05DF72]/10 border border-[#05DF72]/30 px-2 py-0.5 rounded">
+              <span className="text-[9px] font-mono font-bold text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/30 px-2 py-0.5 rounded">
                 LEITOR ATIVO
               </span>
             </div>
@@ -62,7 +62,7 @@ export function ScannerViewport({
                     <Camera
                       size={26}
                       className={
-                        permissaoNegada ? 'text-rose-400' : 'text-[#05DF72] animate-pulse'
+                        permissaoNegada ? 'text-rose-400' : 'text-[#22D3EE] animate-pulse'
                       }
                     />
                   </div>
@@ -87,7 +87,7 @@ export function ScannerViewport({
                   <button
                     type="button"
                     onClick={() => void onRequestCameraPermission()}
-                    className="mt-3 px-4 py-2 bg-[#05DF72] hover:bg-[#04c463] text-black text-[10px] font-mono font-extrabold uppercase rounded-lg border border-[#05DF72]/40 shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+                    className="mt-3 px-4 py-2 bg-[#22D3EE] hover:bg-[#0891B2] text-black text-[10px] font-mono font-extrabold uppercase rounded-lg border border-[#22D3EE]/40 shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
                   >
                     <Camera size={13} />
                     <span>ATIVAR SENSOR DE VÍDEO</span>
@@ -97,21 +97,21 @@ export function ScannerViewport({
 
               <div className="absolute inset-5 pointer-events-none z-10 flex flex-col justify-between">
                 <div className="flex justify-between items-start">
-                  <span className="w-5 h-5 border-t-2 border-l-2 border-[#05DF72] rounded-tl-sm" />
-                  <span className="w-5 h-5 border-t-2 border-r-2 border-[#05DF72] rounded-tr-sm" />
+                  <span className="w-5 h-5 border-t-2 border-l-2 border-[#22D3EE] rounded-tl-sm" />
+                  <span className="w-5 h-5 border-t-2 border-r-2 border-[#22D3EE] rounded-tr-sm" />
                 </div>
                 {cameraDisponivel && (
-                  <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#05DF72] to-transparent shadow-[0_0_10px_#05DF72] animate-pulse" />
+                  <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent shadow-[0_0_10px_#22D3EE] animate-pulse" />
                 )}
                 <div className="flex justify-between items-end">
-                  <span className="w-5 h-5 border-b-2 border-l-2 border-[#05DF72] rounded-bl-sm" />
-                  <span className="w-5 h-5 border-b-2 border-r-2 border-[#05DF72] rounded-br-sm" />
+                  <span className="w-5 h-5 border-b-2 border-l-2 border-[#22D3EE] rounded-bl-sm" />
+                  <span className="w-5 h-5 border-b-2 border-r-2 border-[#22D3EE] rounded-br-sm" />
                 </div>
               </div>
 
               {isScanning && cameraDisponivel && (
                 <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-white/[0.08] px-2.5 py-1 rounded flex items-center gap-1.5 z-10 pointer-events-none">
-                  <span className="text-[9px] font-mono text-[#05DF72] font-extrabold uppercase tracking-widest">
+                  <span className="text-[9px] font-mono text-[#22D3EE] font-extrabold uppercase tracking-widest">
                     Varredura Ativa...
                   </span>
                 </div>
@@ -122,15 +122,15 @@ export function ScannerViewport({
               <form onSubmit={onManualSubmit} className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Código curto ou número da máquina (ex: 11)"
+                  placeholder="Número da máquina (01 a 10) ou código (ex: M01)"
                   value={manualCodeInput}
                   onChange={(e) => onManualCodeChange(e.target.value)}
-                  className="flex-1 bg-black/60 border border-white/[0.1] hover:border-white/20 focus:border-[#05DF72] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                  className="flex-1 bg-black/60 border border-white/[0.1] hover:border-white/20 focus:border-[#22D3EE] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={isSearchingSessao}
-                  className="px-5 py-2 bg-[#05DF72] hover:bg-[#04c463] text-black rounded-lg text-xs font-mono font-extrabold uppercase cursor-pointer transition-all active:scale-95 flex items-center justify-center min-w-[90px] shadow-sm"
+                  className="px-5 py-2 bg-[#22D3EE] hover:bg-[#0891B2] text-black rounded-lg text-xs font-mono font-extrabold uppercase cursor-pointer transition-all active:scale-95 flex items-center justify-center min-w-[90px] shadow-sm"
                 >
                   {isSearchingSessao ? (
                     <Loader2 className="animate-spin text-black" size={13} />
@@ -139,6 +139,24 @@ export function ScannerViewport({
                   )}
                 </button>
               </form>
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-zinc-400 pt-0.5">
+                <span>Digite um número de <strong className="text-zinc-200">1 a 10</strong> para abrir o modal da máquina:</span>
+                {[
+                  { code: '01', label: '01 (Aberta)' },
+                  { code: '02', label: '02 (Aberta)' },
+                  { code: '09', label: '09 (Livre)' },
+                  { code: '10', label: '10 (Livre)' },
+                ].map((preset) => (
+                  <button
+                    key={preset.code}
+                    type="button"
+                    onClick={() => onManualCodeChange(preset.code)}
+                    className="px-2 py-0.5 rounded bg-white/[0.05] hover:bg-[#22D3EE]/15 border border-white/[0.08] hover:border-[#22D3EE]/40 text-zinc-300 hover:text-[#22D3EE] transition-colors cursor-pointer"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

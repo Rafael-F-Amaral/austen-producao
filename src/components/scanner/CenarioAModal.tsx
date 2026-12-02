@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Check,
@@ -515,7 +515,7 @@ export function CenarioAModal({
                         <button
                           type="button"
                           onClick={() => setActiveWindowA('operadora')}
-                          className="text-[#05DF72] hover:text-emerald-400 text-[14px] font-black uppercase underline"
+                          className="text-[#22D3EE] hover:text-emerald-400 text-[14px] font-black uppercase underline"
                         >
                           Editar
                         </button>

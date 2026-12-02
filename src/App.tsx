@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -225,7 +225,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#000000] text-zinc-100 flex flex-col font-sans relative overflow-x-hidden selection:bg-[#5ccb5f]/30">
+    <div className="min-h-screen bg-[#000000] text-zinc-100 flex flex-col font-sans relative overflow-x-hidden selection:bg-[#06B6D4]/30">
       {user && <MensagemRecebidaModal user={user} />}
 
       <AnimatePresence mode="wait">

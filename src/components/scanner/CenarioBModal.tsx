@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+﻿import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -253,7 +253,7 @@ export function CenarioBModal({
                         Início
                       </span>
                       <div className="text-zinc-200 font-bold flex items-center gap-1 text-[11px]">
-                        <Clock size={11} className="text-[#05DF72] shrink-0" />
+                        <Clock size={11} className="text-[#22D3EE] shrink-0" />
                         <span>{formatarHora(activeSession.horario_inicio)}</span>
                       </div>
                     </div>
@@ -270,7 +270,7 @@ export function CenarioBModal({
                           min="0"
                           value={retrabalhoProprio}
                           onChange={(e) => setRetrabalhoProprio(Number(e.target.value))}
-                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#05DF72] text-center"
+                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#22D3EE] text-center"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -282,7 +282,7 @@ export function CenarioBModal({
                           min="0"
                           value={retrabalhoTerceiro}
                           onChange={(e) => setRetrabalhoTerceiro(Number(e.target.value))}
-                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#05DF72] text-center"
+                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#22D3EE] text-center"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -292,7 +292,7 @@ export function CenarioBModal({
                           min="0"
                           value={qualidadeRefugo}
                           onChange={(e) => setQualidadeRefugo(Number(e.target.value))}
-                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#05DF72] text-center"
+                          className="w-full h-12 md:h-10 bg-zinc-900 border border-zinc-800 text-white rounded px-3 focus:outline-none focus:border-[#22D3EE] text-center"
                         />
                       </div>
                     </div>
